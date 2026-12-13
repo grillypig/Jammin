@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://ckdhbbeb66jip"]
+
+[ext_resource type="Script" uid="uid://nsihmsn8hju1" path="res://april.gd" id="1_5n4e3"]
+[ext_resource type="AudioStream" uid="uid://2lqcvs3j2fvy" path="res://Amp/Guitar melody 2.wav" id="2_pm1na"]
+[ext_resource type="AudioStream" uid="uid://b1dep6ns1dppk" path="res://Amp/Guitar melody 3.wav" id="3_2k6ql"]
+[ext_resource type="AudioStream" uid="uid://8djgtwf72iws" path="res://Amp/Guitar melody 4.wav" id="4_cxkjf"]
+[ext_resource type="AudioStream" uid="uid://8661ocfta8my" path="res://Amp/Guitar melody 5.wav" id="5_3nrq3"]
+[ext_resource type="AudioStream" uid="uid://dqwjtc8etx6yn" path="res://Amp/Guitar melody 6.wav" id="6_s872v"]
+[ext_resource type="AudioStream" uid="uid://1wmcv34c1ar6" path="res://Amp/guitar melody 7.wav" id="7_iw23b"]
+[ext_resource type="AudioStream" uid="uid://lodwycxs2ife" path="res://Amp/Guitar melody 8.wav" id="8_jm4s0"]
+[ext_resource type="AudioStream" uid="uid://dkqv7yhvtuows" path="res://Amp/Guitar melody 9.wav" id="9_suuv2"]
+[ext_resource type="AudioStream" uid="uid://rqgk833dva65" path="res://Amp/Guitar melody 10.wav" id="10_2tqui"]
+[ext_resource type="AudioStream" uid="uid://8ibqu34378n2" path="res://Amp/Guitar melody 11.wav" id="11_hi8qy"]
+[ext_resource type="Texture2D" uid="uid://pv8ukr0mu6tx" path="res://April_Stuff/Sprites/AprilStandStillSprites.png" id="12_2k6ql"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c2kc"]
+size = Vector2(20, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxkjf"]
+atlas = ExtResource("12_2k6ql")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3nrq3"]
+atlas = ExtResource("12_2k6ql")
+region = Rect2(100, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s872v"]
+atlas = ExtResource("12_2k6ql")
+region = Rect2(100, 50, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iw23b"]
+atlas = ExtResource("12_2k6ql")
+region = Rect2(0, 50, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bqf8e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxkjf")
+}],
+"loop": 1,
+"name": &"Idle_Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3nrq3")
+}],
+"loop": 1,
+"name": &"Idle_Left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s872v")
+}],
+"loop": 1,
+"name": &"Idle_Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iw23b")
+}],
+"loop": 1,
+"name": &"Idle_Up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxkjf")
+}],
+"loop": 1,
+"name": &"Walk_Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3nrq3")
+}],
+"loop": 1,
+"name": &"Walk_Left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s872v")
+}],
+"loop": 1,
+"name": &"Walk_Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iw23b")
+}],
+"loop": 1,
+"name": &"Walk_Up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqf8e"]
+size = Vector2(16, 26)
+
+[node name="April" type="CharacterBody2D" unique_id=677991144]
+script = ExtResource("1_5n4e3")
+sounds = Array[AudioStream]([ExtResource("2_pm1na"), ExtResource("3_2k6ql"), ExtResource("4_cxkjf"), ExtResource("5_3nrq3"), ExtResource("6_s872v"), ExtResource("7_iw23b"), ExtResource("8_jm4s0"), ExtResource("9_suuv2"), ExtResource("10_2tqui"), ExtResource("11_hi8qy")])
+
+[node name="PlayerArea" type="Area2D" parent="." unique_id=291864264]
+
+[node name="Shape" type="CollisionShape2D" parent="PlayerArea" unique_id=2032343209]
+shape = SubResource("RectangleShape2D_4c2kc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1393235485]
+sprite_frames = SubResource("SpriteFrames_bqf8e")
+animation = &"Idle_Down"
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1845514528]
+shape = SubResource("RectangleShape2D_bqf8e")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=499616715]
+stream = ExtResource("11_hi8qy")
+volume_db = 10.0

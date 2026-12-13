@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://csjp20dybygu3"]
+
+[ext_resource type="AudioStream" uid="uid://pljemgtlfiit" path="res://Audio/obsidian.wav" id="1_qtkbk"]
+[ext_resource type="Script" uid="uid://bsvd3safr453n" path="res://jute_box.gd" id="2_moiwp"]
+
+[node name="JuteBox" type="AudioStreamPlayer" unique_id=25744364]
+stream = ExtResource("1_qtkbk")
+script = ExtResource("2_moiwp")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

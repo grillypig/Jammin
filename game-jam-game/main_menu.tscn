@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ddpd2jpcem440"]
+
+[ext_resource type="Texture2D" uid="uid://bdogkb5faectj" path="res://Sprites/Start Button-frame1.png" id="1_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://cml88iaapw8om" path="res://Sprites/Title Screen.png" id="1_nlkkf"]
+[ext_resource type="Texture2D" uid="uid://cjqj1vdoyncam" path="res://Sprites/Quit Button-frame1.png" id="2_fu7sn"]
+[ext_resource type="Script" uid="uid://bkfwb2a1eg2a0" path="res://start_button.gd" id="2_jix8l"]
+[ext_resource type="Script" uid="uid://dgadw6rc3ag76" path="res://quite_button.gd" id="4_jix8l"]
+[ext_resource type="Texture2D" uid="uid://rymjsw4eohmc" path="res://Sprites/Credits.png" id="6_qe12f"]
+
+[node name="MainMenu" type="Node2D" unique_id=1632521524]
+
+[node name="TitleScreen" type="Sprite2D" parent="." unique_id=532206681]
+position = Vector2(960, 537)
+texture = ExtResource("1_nlkkf")
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1483091284]
+
+[node name="StartButton" type="Button" parent="CanvasGroup" unique_id=2022436980]
+offset_left = 904.0
+offset_top = 689.0
+offset_right = 1040.0
+offset_bottom = 761.0
+icon = ExtResource("1_7vrkn")
+script = ExtResource("2_jix8l")
+
+[node name="QuiteButton" type="Button" parent="CanvasGroup" unique_id=2134564522]
+offset_left = 902.0
+offset_top = 792.0
+offset_right = 1038.0
+offset_bottom = 864.0
+icon = ExtResource("2_fu7sn")
+script = ExtResource("4_jix8l")
+
+[node name="Credits" type="Sprite2D" parent="CanvasGroup" unique_id=940522700]
+position = Vector2(1529.9999, 892.00006)
+scale = Vector2(0.6123924, 0.53089887)
+texture = ExtResource("6_qe12f")
+
+[connection signal="pressed" from="CanvasGroup/StartButton" to="CanvasGroup/StartButton" method="_on_pressed"]
+[connection signal="pressed" from="CanvasGroup/QuiteButton" to="CanvasGroup/QuiteButton" method="_on_pressed"]

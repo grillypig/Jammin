@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://daej0b8c5ihrp"]
+
+[ext_resource type="PackedScene" uid="uid://ckdhbbeb66jip" path="res://april.tscn" id="1_e7c1l"]
+[ext_resource type="Script" uid="uid://dmk22xm2eja5r" path="res://HealthBar.gd" id="2_5do2m"]
+[ext_resource type="Script" uid="uid://ciyyf44ylpvdf" path="res://behind_bar.gd" id="3_8vx87"]
+[ext_resource type="PackedScene" uid="uid://b12vciy37vq40" path="res://Enemies/poison_fluet.tscn" id="3_c1plj"]
+[ext_resource type="PackedScene" uid="uid://sfabnoi2yo7a" path="res://Amp/amp.tscn" id="6_a0c47"]
+[ext_resource type="PackedScene" uid="uid://kpc022mofjqg" path="res://Enemies/enemy_spawner.tscn" id="7_hej4t"]
+[ext_resource type="PackedScene" uid="uid://cipxl1koh1v60" path="res://Enemies/guitar_enemy.tscn" id="8_n5c08"]
+[ext_resource type="PackedScene" uid="uid://butrhbtycfly8" path="res://Shop_Stuff/Items/metranome.tscn" id="9_jih74"]
+[ext_resource type="PackedScene" uid="uid://ct0psmu5nr04h" path="res://Shop_Stuff/Items/sharp_strings.tscn" id="10_2dy0i"]
+[ext_resource type="Texture2D" uid="uid://cymuevcljpp1g" path="res://Sprites/TheStage.png" id="10_28gir"]
+[ext_resource type="PackedScene" uid="uid://csjp20dybygu3" path="res://jute_box.tscn" id="10_jih74"]
+[ext_resource type="PackedScene" uid="uid://cdj6y3g4nwaq" path="res://Enemies/generic_harp.tscn" id="11_jih74"]
+[ext_resource type="PackedScene" uid="uid://bellj5cbm4ev1" path="res://Shop_Stuff/Items/prickly_pick.tscn" id="11_waypw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y4c7u"]
+size = Vector2(226, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5y31"]
+size = Vector2(20, 259)
+
+[node name="Node2D" type="Node2D" unique_id=23372541]
+
+[node name="Stage" type="Sprite2D" parent="." unique_id=2056450179]
+position = Vector2(962, 542)
+scale = Vector2(3, 3)
+texture = ExtResource("10_28gir")
+
+[node name="CornerCollisions" type="StaticBody2D" parent="." unique_id=1660680908]
+
+[node name="BottemLeftCorner" type="CollisionPolygon2D" parent="CornerCollisions" unique_id=1850582338]
+position = Vector2(387.5, 676.5)
+scale = Vector2(1.05, 1.35)
+polygon = PackedVector2Array(110, -0.37036133, 205.2381, 136.66666, 306.1905, 205.55551, 435.7143, 246.2963, 440.4762, 327.77774, 0.4761963, 324.8148, 0, 0)
+
+[node name="UperLeftCorner" type="CollisionPolygon2D" parent="CornerCollisions" unique_id=308489325]
+position = Vector2(388, 465)
+polygon = PackedVector2Array(-6, 3, 105, 0, 168, -164, 276, -296, 463, -382, 463, -498, -2, -500)
+
+[node name="UperRightCorner" type="CollisionPolygon2D" parent="CornerCollisions" unique_id=1214046991]
+position = Vector2(1538, 415)
+polygon = PackedVector2Array(1, 0, -120, 0, -205, -152, -313, -269, -461, -329, -464, -449, 0, -447)
+
+[node name="BottemRightCorner" type="CollisionPolygon2D" parent="CornerCollisions" unique_id=1056894286]
+position = Vector2(1537, 675)
+polygon = PackedVector2Array(0, -1, -119, -1, -170, 110, -334, 284, -458, 328, -461, 438, -2, 440)
+
+[node name="Top" type="CollisionShape2D" parent="CornerCollisions" unique_id=202358199]
+position = Vector2(963, -32)
+shape = SubResource("RectangleShape2D_y4c7u")
+
+[node name="Bottem" type="CollisionShape2D" parent="CornerCollisions" unique_id=1098078762]
+position = Vector2(962, 1118)
+shape = SubResource("RectangleShape2D_y4c7u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CornerCollisions" unique_id=1411086233]
+position = Vector2(387, 571.25)
+shape = SubResource("RectangleShape2D_u5y31")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CornerCollisions/CollisionShape2D" unique_id=896335639]
+position = Vector2(1147, -27.75)
+shape = SubResource("RectangleShape2D_u5y31")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1654071399]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=2052691971]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 222.0
+offset_bottom = 59.0
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer/Control" unique_id=309224114 node_paths=PackedStringArray("Bar2")]
+process_mode = 3
+self_modulate = Color(0.73954093, 0, 0.01231606, 1)
+layout_mode = 0
+offset_left = 17.0
+offset_top = 17.0
+offset_right = 201.0
+offset_bottom = 44.0
+show_percentage = false
+script = ExtResource("2_5do2m")
+Bar2 = NodePath("BehindBar")
+
+[node name="BehindBar" type="ProgressBar" parent="CanvasLayer/Control/HealthBar" unique_id=1279020788]
+self_modulate = Color(0.82, 0, 0.4920003, 1)
+show_behind_parent = true
+layout_mode = 0
+offset_right = 184.0
+offset_bottom = 27.0
+show_percentage = false
+script = ExtResource("3_8vx87")
+
+[node name="Control2" type="Control" parent="CanvasLayer" unique_id=762768634]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="AMP" parent="CanvasLayer/Control2" unique_id=1978550712 instance=ExtResource("6_a0c47")]
+unique_name_in_owner = true
+position = Vector2(-9, -8)
+scale = Vector2(2, 2)
+
+[node name="EnemySpawner" parent="." unique_id=756434982 instance=ExtResource("7_hej4t")]
+process_mode = 0
+Basic_enemies = Array[PackedScene]([ExtResource("8_n5c08"), ExtResource("3_c1plj"), ExtResource("11_jih74")])
+ShopItems = Array[PackedScene]([ExtResource("10_2dy0i"), ExtResource("9_jih74"), ExtResource("11_waypw")])
+
+[node name="April" parent="." unique_id=677991144 node_paths=PackedStringArray("HealthBar", "AMP") groups=["PlayerGroup"] instance=ExtResource("1_e7c1l")]
+unique_name_in_owner = true
+position = Vector2(960, 540)
+HealthBar = NodePath("../CanvasLayer/Control/HealthBar")
+AMP = NodePath("../CanvasLayer/Control2/AMP")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1179870142]
+position = Vector2(960, 540)
+
+[node name="CanvasGroup" type="CanvasGroup" parent="Camera2D" unique_id=493280682]
+
+[node name="JuteBox" parent="." unique_id=25744364 groups=["JuteBoxGroup"] instance=ExtResource("10_jih74")]

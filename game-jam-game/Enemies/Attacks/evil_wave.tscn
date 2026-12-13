@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dvvjpbj6eaycy"]
+
+[ext_resource type="Script" uid="uid://t6n78gttbxdw" path="res://Enemies/Attacks/evil_wave.gd" id="1_ncqhm"]
+[ext_resource type="Texture2D" uid="uid://b4uppoxadhppu" path="res://Enemies/Attacks/BasicAttacks/Sprites/Bad_WaveFIX1.png" id="1_vvuwj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c2kc"]
+size = Vector2(76, 13)
+
+[node name="EvilWave" type="CharacterBody2D" unique_id=193754703]
+script = ExtResource("1_ncqhm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=366513111]
+modulate = Color(0.5793735, 0.012920001, 0.012920001, 1)
+rotation = 1.5707964
+scale = Vector2(5, 2)
+texture = ExtResource("1_vvuwj")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=168128868]
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1987855691]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_4c2kc")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

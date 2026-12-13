@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bellj5cbm4ev1"]
+
+[ext_resource type="Texture2D" uid="uid://dsycvemqtew8b" path="res://Shop_Stuff/Sprites/Guitar Pick.png" id="1_hu3yl"]
+[ext_resource type="Script" uid="uid://ccmits50yboar" path="res://Shop_Stuff/Items/prickly_pick.gd" id="2_p3yvg"]
+
+[node name="PricklyPick" type="Button" unique_id=909511257]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Prickly Pick:
+Increase damage
+Cost: 10 health"
+icon = ExtResource("1_hu3yl")
+icon_alignment = 1
+vertical_icon_alignment = 0
+script = ExtResource("2_p3yvg")
+
+[node name="Continue" type="Button" parent="." unique_id=1596928233]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 142.0
+offset_right = 131.0
+offset_bottom = 173.0
+text = "Heal 10 health"
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="pressed" from="Continue" to="." method="_on_continue_pressed"]

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dnd5kog8qvulx"]
+
+[ext_resource type="Script" uid="uid://gyfragij26h" path="res://wave_attack.gd" id="1_ol5bf"]
+[ext_resource type="Texture2D" uid="uid://dpt4x6p835cey" path="res://April_Stuff/Attacks/Sprites_Attacks/Good_WaveFIX1.png" id="2_ol5bf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c2kc"]
+size = Vector2(80, 16)
+
+[node name="WaveAttack" type="CharacterBody2D" unique_id=1736736563]
+script = ExtResource("1_ol5bf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1948992003]
+rotation = 1.5707964
+scale = Vector2(5, 2)
+texture = ExtResource("2_ol5bf")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1976302132]
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2022606762]
+shape = SubResource("RectangleShape2D_4c2kc")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

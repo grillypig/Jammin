@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ct0psmu5nr04h"]
+
+[ext_resource type="Texture2D" uid="uid://6geuvmg77baw" path="res://Shop_Stuff/Sprites/SharpStrings.png" id="1_yuwwj"]
+[ext_resource type="Script" uid="uid://d24c08o6iobqj" path="res://Shop_Stuff/Items/sharp_strings.gd" id="2_jpl2f"]
+
+[node name="SharpStrings" type="Button" unique_id=754210388]
+process_mode = 2
+offset_right = 140.0
+offset_bottom = 116.0
+size_flags_vertical = 4
+text = "Sharp Strings:
+Increase piercing
+Cost: 30 health
+"
+icon = ExtResource("1_yuwwj")
+icon_alignment = 1
+vertical_icon_alignment = 0
+script = ExtResource("2_jpl2f")
+
+[node name="Continue" type="Button" parent="." unique_id=1383578175]
+z_index = 1
+layout_mode = 0
+offset_left = 28.0
+offset_top = 122.0
+offset_right = 111.0
+offset_bottom = 153.0
+text = "heal 20"
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="pressed" from="Continue" to="." method="_on_continue_pressed"]

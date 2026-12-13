@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://b12vciy37vq40"]
+
+[ext_resource type="Script" uid="uid://du3p8jiloyrp8" path="res://Enemies/poison_fluet.gd" id="1_ljd5i"]
+[ext_resource type="Texture2D" uid="uid://d2r46sc2njbu0" path="res://Enemies/Sprites/GenericEvilFluteAttack.png" id="2_ljd5i"]
+[ext_resource type="Texture2D" uid="uid://dd6a8ro12gr0n" path="res://Enemies/Sprites/GenericEvilFlute.png" id="3_fp2o3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1v54p"]
+atlas = ExtResource("2_ljd5i")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_825po"]
+atlas = ExtResource("3_fp2o3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4c2kc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1v54p")
+}],
+"loop": 1,
+"name": &"Attacking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_825po")
+}],
+"loop": 1,
+"name": &"Normal",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c2kc"]
+size = Vector2(6.020193, 117.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqf8e"]
+size = Vector2(21.5, 5)
+
+[node name="GenericFluet" type="CharacterBody2D" unique_id=28854066]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_ljd5i")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=834247196]
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_4c2kc")
+animation = &"Normal"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=565937757]
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1990821013]
+position = Vector2(0.25084126, -45.125)
+scale = Vector2(1.021393, 0.99178606)
+shape = SubResource("RectangleShape2D_4c2kc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2041768818]
+position = Vector2(-0.75, 0)
+scale = Vector2(1, 0.98527724)
+shape = SubResource("RectangleShape2D_bqf8e")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

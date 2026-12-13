@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cipxl1koh1v60"]
+
+[ext_resource type="Script" uid="uid://d1onrghtww2as" path="res://Enemies/guitar_enemy.gd" id="1_otald"]
+[ext_resource type="Texture2D" uid="uid://cmx2htrxgk5mp" path="res://Enemies/Sprites/Generic Evil Microphone.png" id="2_pcv7v"]
+[ext_resource type="Texture2D" uid="uid://b1jhmf1iurgw8" path="res://Enemies/Sprites/Generic Evil Microphone Attacking-frame1.png" id="3_pcv7v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcv7v"]
+atlas = ExtResource("3_pcv7v")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7lt7"]
+atlas = ExtResource("2_pcv7v")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4c2kc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcv7v")
+}],
+"loop": 1,
+"name": &"Attacking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7lt7")
+}],
+"loop": 0,
+"name": &"Normal",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4c2kc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c2kc"]
+size = Vector2(64, 127)
+
+[node name="GuitarEnemy" type="CharacterBody2D" unique_id=825013761]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_otald")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1295528165]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_4c2kc")
+animation = &"Normal"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1254871947]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=320802639]
+position = Vector2(17, 15)
+scale = Vector2(45, 45)
+shape = SubResource("CircleShape2D_4c2kc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2258668]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_4c2kc")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

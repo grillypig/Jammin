@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cdj6y3g4nwaq"]
+
+[ext_resource type="Script" uid="uid://b2kcgip3flds1" path="res://Enemies/generic_harp.gd" id="1_qx6q6"]
+[ext_resource type="Texture2D" uid="uid://b5kwb1cejg81s" path="res://Enemies/Sprites/Harp_Evil.png" id="2_hx5xq"]
+[ext_resource type="Texture2D" uid="uid://qfk6c8xrfd0a" path="res://Enemies/Sprites/Harp_Normal.png" id="3_fcqh7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_beekj"]
+atlas = ExtResource("2_hx5xq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpape"]
+atlas = ExtResource("3_fcqh7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4c2kc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_beekj")
+}],
+"loop": 1,
+"name": &"Attacking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpape")
+}],
+"loop": 1,
+"name": &"Normal",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4c2kc"]
+radius = 51.009804
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c2kc"]
+size = Vector2(8, 23)
+
+[node name="Generic_Harp" type="CharacterBody2D" unique_id=884468971]
+script = ExtResource("1_qx6q6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=263732158]
+sprite_frames = SubResource("SpriteFrames_4c2kc")
+animation = &"Normal"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=898043516]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1913403546]
+shape = SubResource("CircleShape2D_4c2kc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=995526780]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_4c2kc")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

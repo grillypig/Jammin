@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c7gt2xyqlbipx"]
+
+[ext_resource type="Texture2D" uid="uid://gg62l01gtg3b" path="res://Enemies/Attacks/BasicAttacks/Sprites/TemporaryNote1.png" id="1_au1ho"]
+[ext_resource type="Script" uid="uid://bcuiyqy5862sc" path="res://Enemies/Attacks/note.gd" id="1_t86ai"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c2kc"]
+size = Vector2(12, 14)
+
+[node name="Note" type="CharacterBody2D" unique_id=228687725]
+script = ExtResource("1_t86ai")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=247010443]
+texture = ExtResource("1_au1ho")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1960695343]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1785511397]
+shape = SubResource("RectangleShape2D_4c2kc")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

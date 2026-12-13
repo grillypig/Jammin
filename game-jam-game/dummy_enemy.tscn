@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://8uh7ksbca7ps"]
+
+[ext_resource type="Script" uid="uid://bhtjvkhqbec6d" path="res://dummy_enemy.gd" id="1_17rqk"]
+[ext_resource type="Texture2D" uid="uid://cefml4uxoug0r" path="res://hurt_block1.png" id="2_4atxe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c2kc"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqf8e"]
+size = Vector2(8, 8)
+
+[node name="DummyEnemy" type="CharacterBody2D" unique_id=1954802309]
+script = ExtResource("1_17rqk")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1759340115]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=315578788]
+shape = SubResource("RectangleShape2D_4c2kc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1122580194]
+texture = ExtResource("2_4atxe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=777644742]
+shape = SubResource("RectangleShape2D_bqf8e")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

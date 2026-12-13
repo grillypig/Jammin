@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://m6egtuu5jd0n"]
+
+[ext_resource type="Texture2D" uid="uid://c64xs030tvqqp" path="res://Enemies/Attacks/BasicAttacks/Sprites/SmallShot1.png" id="1_g7eai"]
+[ext_resource type="Script" uid="uid://bhnlj1u7ae2tg" path="res://Enemies/Attacks/small_shot.gd" id="1_gxf87"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ljd5i"]
+size = Vector2(8, 8)
+
+[node name="SmallShot" type="CharacterBody2D" unique_id=1133530564]
+script = ExtResource("1_gxf87")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1223452322]
+modulate = Color(0.9342996, 0.012920001, 0.012920001, 1)
+rotation = 1.5707964
+scale = Vector2(1.9793243, 2)
+texture = ExtResource("1_g7eai")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=419492229]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=879504552]
+shape = SubResource("RectangleShape2D_ljd5i")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

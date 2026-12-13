@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://butrhbtycfly8"]
+
+[ext_resource type="Texture2D" uid="uid://bofyec6boka6b" path="res://Shop_Stuff/Sprites/Metronome.png" id="1_5hnn2"]
+[ext_resource type="Script" uid="uid://iogajj035p1j" path="res://Shop_Stuff/Items/metranome.gd" id="2_18ydp"]
+
+[node name="Metranome" type="Button" unique_id=1533765391]
+process_mode = 2
+offset_right = 179.0
+offset_bottom = 109.0
+text = "Increase Attack Speed
+Cost: 20 Health"
+icon = ExtResource("1_5hnn2")
+icon_alignment = 1
+vertical_icon_alignment = 0
+script = ExtResource("2_18ydp")
+
+[node name="Continue" type="Button" parent="." unique_id=603094092]
+z_index = 1
+layout_mode = 0
+offset_left = 55.0
+offset_top = 114.0
+offset_right = 138.0
+offset_bottom = 145.0
+text = "Heal 10"
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="pressed" from="Continue" to="." method="_on_continue_pressed"]

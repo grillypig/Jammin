@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dqwjtc8etx6yn"
+path="res://.godot/imported/Guitar melody 6.wav-62e865a815adc466d4d7a6f4b2fd1de4.sample"
+
+[deps]
+
+source_file="res://Amp/Guitar melody 6.wav"
+dest_files=["res://.godot/imported/Guitar melody 6.wav-62e865a815adc466d4d7a6f4b2fd1de4.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
